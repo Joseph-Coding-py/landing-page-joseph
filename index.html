@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nexus Arcade: descubre juegos, filtra por género y prueba tus reflejos con nuestro minijuego.">
+  <title>Nexus Arcade — Tu próxima obsesión empieza aquí</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ CABECERA ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="logo" aria-label="Nexus Arcade, ir al inicio">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 12h4m-2-2v4M15 11h.01M18 14h.01"></path>
+            <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+          </svg>
+        </span>
+        <span>NEXUS<span class="logo-accent">ARCADE</span></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#destacados">Destacados</a>
+        <a href="#juegos">Juegos</a>
+        <a href="#reflejos">Reflejos</a>
+      </nav>
+
+      <a href="#juegos" class="btn btn-primary btn-sm header-cta">Explorar juegos</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <span class="eyebrow"><span class="pulse" aria-hidden="true"></span> Nueva temporada de juegos</span>
+          <h1>Tu próxima obsesión <span class="gradient-text">empieza aquí</span></h1>
+          <p class="hero-lead">Explora un catálogo lleno de aventuras, retos y diversión. Encuentra el juego perfecto para cada momento y compite con la comunidad.</p>
+          <div class="hero-actions">
+            <a href="#juegos" class="btn btn-primary">
+              Explorar catálogo
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a href="#reflejos" class="btn btn-ghost">Probar mis reflejos</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>12+</strong><span>Juegos</span></div>
+            <div><strong>50k+</strong><span>Jugadores</span></div>
+            <div><strong>6</strong><span>Categorías</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-card-main">
+            <span class="hero-card-tag">★ JUEGO DESTACADO</span>
+            <span class="hero-card-emoji">🏎️</span>
+            <div class="hero-card-info">
+              <strong>Neon Racer</strong>
+              <span>Acción · 4.9 ★</span>
+            </div>
+          </div>
+          <div class="float-badge float-badge-top">🎮 Jugando ahora <strong>2.4k</strong></div>
+          <div class="float-badge float-badge-bottom">⚡ Nuevos lanzamientos cada semana</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DESTACADOS ============ -->
+    <section class="features" id="destacados">
+      <div class="container features-grid">
+        <div class="feature">
+          <span class="feature-icon" aria-hidden="true">🚀</span>
+          <div><strong>Acceso inmediato</strong><p>Sin descargas ni instalaciones.</p></div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon" aria-hidden="true">🏆</span>
+          <div><strong>Comunidad activa</strong><p>Compite y sube de nivel.</p></div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon" aria-hidden="true">✨</span>
+          <div><strong>Siempre gratis</strong><p>Diversión para todos, sin costo.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CATÁLOGO ============ -->
+    <section class="section catalog" id="juegos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">CATÁLOGO</span>
+            <h2>Encuentra tu próximo juego</h2>
+            <p>Filtra por género o busca por nombre. Hay algo para cada tipo de jugador.</p>
+          </div>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input type="search" id="searchInput" placeholder="Buscar juegos..." aria-label="Buscar juegos" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="filters" id="filters" role="group" aria-label="Filtrar juegos por género"></div>
+
+        <div class="games-grid" id="gamesGrid"></div>
+        <p class="empty-state" id="emptyState" hidden>No encontramos juegos con esos criterios. Prueba con otra búsqueda.</p>
+      </div>
+    </section>
+
+    <!-- ============ MINIJUEGO ============ -->
+    <section class="section reflex-section" id="reflejos">
+      <div class="container reflex-wrap">
+        <div class="reflex-info">
+          <span class="section-kicker">DESAFÍO RÁPIDO</span>
+          <h2>Pon a prueba tus reflejos</h2>
+          <p>Tienes 20 segundos para atrapar la mayor cantidad de estrellas. Cada estrella suma un punto y cada fallo resta uno. ¿Cuál será tu récord?</p>
+          <ul class="reflex-steps">
+            <li><span class="step-num">1</span> Pulsa <strong>Comenzar</strong> para iniciar el cronómetro.</li>
+            <li><span class="step-num">2</span> Haz clic en la ⭐ cuando aparezca en el tablero.</li>
+            <li><span class="step-num">3</span> Supera tu mejor puntuación y conviértete en leyenda.</li>
+          </ul>
+          <p class="best-score">🏅 Mejor puntuación: <strong id="bestScore">0</strong></p>
+        </div>
+
+        <div class="reflex-game">
+          <div class="reflex-hud">
+            <span>Tiempo: <strong id="timeValue">20</strong>s</span>
+            <span>Puntos: <strong id="scoreValue">0</strong></span>
+          </div>
+          <div class="reflex-grid" id="reflexGrid" aria-label="Tablero del juego de reflejos">
+            <button class="reflex-cell" type="button" aria-label="Casilla 1"></button>
+            <button class="reflex-cell" type="button" aria-label="Casilla 2"></button>
+            <button class="reflex-cell" type="button" aria-label="Casilla 3"></button>
+            <button class="reflex-cell" type="button" aria-label="Casilla 4"></button>
+            <button class="reflex-cell" type="button" aria-label="Casilla 5"></button>
+            <button class="reflex-cell" type="button" aria-label="Casilla 6"></button>
+            <button class="reflex-cell" type="button" aria-label="Casilla 7"></button>
+            <button class="reflex-cell" type="button" aria-label="Casilla 8"></button>
+            <button class="reflex-cell" type="button" aria-label="Casilla 9"></button>
+          </div>
+          <button class="btn btn-primary btn-block" id="startReflex" type="button">Comenzar</button>
+          <p class="reflex-message" id="reflexMessage" aria-live="polite">¿Listo para el reto?</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIE DE PÁGINA ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#inicio" class="logo" aria-label="Nexus Arcade, ir al inicio">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4m-2-2v4M15 11h.01M18 14h.01"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
+          </span>
+          <span>NEXUS<span class="logo-accent">ARCADE</span></span>
+        </a>
+        <p>Tu espacio para descubrir, jugar y competir. La diversión nunca termina.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Explora</h3>
+        <a href="#juegos">Catálogo</a>
+        <a href="#destacados">Destacados</a>
+        <a href="#reflejos">Minijuego</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Suscríbete</h3>
+        <p>Recibe novedades y nuevos lanzamientos.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <label class="sr-only" for="newsletterEmail">Correo electrónico</label>
+          <input type="email" id="newsletterEmail" placeholder="tu@correo.com" required>
+          <button class="btn btn-primary btn-sm" type="submit">Suscribirme</button>
+        </form>
+        <p class="form-message" id="newsletterMsg" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Nexus Arcade. Todos los derechos reservados.</span>
+      <span>Hecho con 🎮 para jugadores de todo el mundo.</span>
+    </div>
+  </footer>
+
+  <!-- ============ VENTANA DE DETALLES ============ -->
+  <dialog class="game-dialog" id="gameDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-inner">
+      <button class="dialog-close" id="dialogClose" type="button" aria-label="Cerrar detalles">×</button>
+      <div class="dialog-cover" id="dialogCover" aria-hidden="true"></div>
+      <div class="dialog-body">
+        <div class="dialog-top">
+          <span class="dialog-genre" id="dialogGenre"></span>
+          <span class="rating" id="dialogRating"></span>
+        </div>
+        <h2 id="dialogTitle"></h2>
+        <p id="dialogDescription"></p>
+        <div class="dialog-meta">
+          <div><span>Año</span><strong id="dialogYear"></strong></div>
+          <div><span>Plataformas</span><strong id="dialogPlatforms"></strong></div>
+          <div><span>Jugadores</span><strong id="dialogPlayers"></strong></div>
+        </div>
+        <button class="btn btn-primary btn-block" id="playDemo" type="button">Jugar demo de reflejos →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
